@@ -3,7 +3,7 @@ Here this document provides brief information about how to create well structure
 What we are going to learn
 1. [How to create routes and what request methods should be used?](https://github.com/dharmvijay/laravel-api-response/wiki/How-to-create-routes-and-what-request-methods-should-be-used%3F)
 2. [API Versioning.](https://github.com/dharmvijay/laravel-api-response/wiki/API-versioning)
-3. [API authentication with jwt(auth0) and passport(Oauth2).](https://github.com/dharmvijay/laravel-api-response/wiki/API-authentication-with-jwt(auth0)-and-passport(Oauth2).)
+3. [API authentication with jwt(auth0).](https://github.com/dharmvijay/laravel-api-response/wiki/API-authentication-with-jwt(auth0).)
 4. [API response structure.](https://github.com/dharmvijay/laravel-api-response/wiki/API-response-structure)
 5. [Http status code.](https://github.com/dharmvijay/laravel-api-response/wiki/Http-status-code.)
 6. [Swagger documentation.](https://github.com/dharmvijay/laravel-api-response/wiki/Swagger-documentation)
