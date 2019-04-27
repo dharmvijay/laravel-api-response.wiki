@@ -2,7 +2,7 @@ Here this document provides brief information about how to create well structure
 
 What we are going to learn
 1. [How to create routes and what request methods should be used?](https://github.com/dharmvijay/laravel-api-response/wiki/how-to-create-routes.)
-2. API versioning 
+2. [API Versioning](https://github.com/dharmvijay/laravel-api-response/wiki/API-versioning)
 3. API authentication with jwt(auth0) and passport(Oauth2).
 4. API response structure 
 5. Http status code
