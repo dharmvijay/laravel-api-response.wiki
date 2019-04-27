@@ -5,7 +5,7 @@
 
 **EXAMPLE:**
 
-```php
+```json
 {
 "success": true,
 "message": "Associated entities retrieved successfully",
