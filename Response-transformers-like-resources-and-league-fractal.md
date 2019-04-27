@@ -2,66 +2,71 @@
 
 **In the controller method**
 
-`    public function getArea(AreaRequest $request)`
+```php
 
-    `{`
+public function getArea(AreaRequest $request)
+{
 
-            `**$response = AreaDetails::collection($areas);**`
+    **
+    $response = AreaDetails::collection($areas);
+    **
 
-            `if ($areas->count() > 0) {`
+    if ($areas->count() > 0) {
 
-                `return $this->APIResponse->respondWithMessageAndPayload(`
+        return $this->APIResponse->respondWithMessageAndPayload(
 
-                    `$response,`
+            $response,
 
-                    `ResponseHTTP::HTTP_OK`
+            ResponseHTTP::HTTP_OK
 
-                `);`
+        );
 
-            `}`
+    }
 
-            `return $this->APIResponse->respondBadRequest(__('messages.no_records_found'));`
+    return $this->APIResponse->respondBadRequest(__('messages.no_records_found'));
 
-        `} catch (\Exception $ex) {`
+}
 
-            `return $this->APIResponse->handleAndResponseException($ex);`
+catch
+(\Exception $ex) {
 
-        `}`
+    return $this->APIResponse->handleAndResponseException($ex);
 
-    `}`
+}
 
+    }
 
 **In Resource file**
 
+```php
+<?php
+namespace App\Http\Resources;
 
-`<?php`
-`namespace App\Http\Resources;`
+use Illuminate\Http\Resources\Json\Resource;
 
-`use Illuminate\Http\Resources\Json\Resource;`
+class AreaDetails extends Resource
+{
 
-`class AreaDetails extends Resource`
-`{`
+    public function toArray($request)
+    {
 
-    `public function toArray($request)`
-    `{`
+        return [
 
-        `return [`
+            $this->mergeWhen($this->CityAreaCode, [
 
-            `$this->mergeWhen($this->CityAreaCode, [`
+                'id' => $this->CityAreaCode->first()['city_area_code_id'] ?? "",
 
-                `'id' => $this->CityAreaCode->first()['city_area_code_id'] ?? "",`
+                'name' => $this->CityAreaCode->first()['name'] ?? "",
 
-                `'name' => $this->CityAreaCode->first()['name'] ?? "",`
+                'code' => $this->CityAreaCode->first()['code'] ?? "",
 
-                `'code' => $this->CityAreaCode->first()['code'] ?? "",`
+            ]),
 
-            `]),`
+        ];
 
-        `];`
+    }
 
-    `}`
-
-`}`
+}
 
 
 # Response transformers With league fractal
@@ -77,56 +82,57 @@ The respond() method on the Fractal class can make this process a bit more strea
 `return fractal($books, new BookTransformer())->respond();`
 
 **In Transformer**
-`<?php`
 
-`namespace App\Transformer;`
+```php
+<?php
 
-`use App\Models\CustomerAddress;`
+namespace App\Transformer;
 
-`use League\Fractal\TransformerAbstract;`
+use App\Models\CustomerAddress;
 
-`class CustomerAddressesTransformer extends TransformerAbstract`
-`{`
+use League\Fractal\TransformerAbstract;
 
-    `protected $defaultIncludes = [`
-        `'images'`
-    `];`
+class CustomerAddressesTransformer extends TransformerAbstract
+{
 
-    `public function transform(CustomerAddress $customerAddress)`
+    protected $defaultIncludes = [
+        'images'
+    ];
 
-    `{`
+    public function transform(CustomerAddress $customerAddress)
 
-        `return [`
+    {
 
-            `"id" => $customerAddress->id,`
+        return [
 
-            `"customer_id" => $customerAddress->customer_id,`
+            "id" => $customerAddress->id,
 
-            `"custom_name" => $customerAddress->custom_name,`
+            "customer_id" => $customerAddress->customer_id,
 
-             `...`
+            "custom_name" => $customerAddress->custom_name,
 
-             `"customer" => [`
-                `"id" => $customerAddress->customer->id,`
-                `"first_name" => $customerAddress->customer->first_name,`
-                `"last_name" => $customerAddress->customer->last_name,`
-             `] ,`
+             ...
+
+             "customer" => [
+                "id" => $customerAddress->customer->id,
+                "first_name" => $customerAddress->customer->first_name,
+                "last_name" => $customerAddress->customer->last_name,
+             ] ,
            
-        `];`
+        ];
 
-    `}`
+    }
 
-    `public function includeImages(CustomerAddress $customerAddress)`
-    `{`
+    public function includeImages(CustomerAddress $customerAddress)
+    {
 
-        `$images = $customerAddress->images;`
+        $images = $customerAddress->images;
 
-        `return $this->collection($images, new CustomerAddressImageTransformer);`
+        return $this->collection($images, new CustomerAddressImageTransformer);
 
-    `}`
+    }
 
-`}`
-
+}
 
 For more
 https://github.com/spatie/laravel-fractal#send-a-response-with-transformed-data
