@@ -14,7 +14,7 @@ class LoginController extends Controller
     protected $APIResponse;
 
 /**
- * @OA\Info(title="Bawsala", version="0.1")
+ * @OA\Info(title="Laravel", version="0.1")
  */
 
 /**
