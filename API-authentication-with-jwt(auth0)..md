@@ -40,14 +40,6 @@ class CustomerAuthenticateApi
 
             $user = JWTAuth::parseToken()->authenticate();
 
-            if (!empty($user) && $user->status === config('constants.ADMIN_CONST.STATUS_DELETE')) {
-
-                auth()->invalidate(true);
-
-                $response = $apiResponse->respondUnauthorizedWithMessageAndPayload(['auth_token' => 'unauthorized'],
-                    "Black listed token added. Please login again");
-
-            } else {
                 if (!empty($user)) {
 
                     $response = $next($request);
@@ -58,7 +50,7 @@ class CustomerAuthenticateApi
                         "Invalid token token added. Please login again");
 
                 }
-            }
+            
 
         } catch (\Tymon\JWTAuth\Exceptions\TokenBlacklistedException $e) {
 
