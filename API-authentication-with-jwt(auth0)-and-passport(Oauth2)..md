@@ -3,79 +3,89 @@
 * https://github.com/tymondesigns/jwt-auth
 Create a middleware like this To check the user is valid or not
 
-`<?php`
+```php
 
-`namespace App\Http\Middleware;`
+<?php
 
-`use Closure;`
-`use JWTAuth;`
-`use Illuminate\Support\Facades\Auth;`
+namespace App\Http\Middleware;
 
-`class CustromerAuthenticateApi`
-`{`
+use Closure;
+use JWTAuth;
+use Illuminate\Support\Facades\Auth;
 
-    `/**`
-     `* Handle an incoming request.`
-     `*`
-     `* @param  \Illuminate\Http\Request $request`
-     `* @param  \Closure                 $next`
-     `*`
-     `* @return mixed`
-     `*/`
+class CustromerAuthenticateApi
+{
 
-    `public function handle($request, Closure $next)`
-    `{`
+    /**
+     * Handle an incoming request.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @param  \Closure $next
+     *
+     * @return mixed
+     */
 
-        `//If request does not comes from logged in seller`
-        `//then he shall be redirected to Seller Login page`
+    public function handle($request, Closure $next)
+    {
 
-        `Auth::shouldUse('customer');`
+//If request does not comes from logged in seller
+//then he shall be redirected to Seller Login page
 
-        `$response = null;`
+        Auth::shouldUse('customer');
 
-        `$apiResponse = new \App\Http\Response\APIResponse();`
+        $response = null;
 
-        `try {`
+        $apiResponse = new \App\Http\Response\APIResponse();
 
-            `$user = JWTAuth::parseToken()->authenticate();`
+        try {
 
-            `if (!empty($user) && $user->status === config('constants.ADMIN_CONST.STATUS_DELETE')) {`
+            $user = JWTAuth::parseToken()->authenticate();
 
-                `auth()->invalidate(true);`
+            if (!empty($user) && $user->status === config('constants.ADMIN_CONST.STATUS_DELETE')) {
 
-                `$response = $apiResponse->respondUnauthorizedWithMessageAndPayload(['auth_token' => 'unauthorized'], "Black listed token added. Please login again");`
+                auth()->invalidate(true);
 
-            `} else if (!empty($user)) {`
+                $response = $apiResponse->respondUnauthorizedWithMessageAndPayload(['auth_token' => 'unauthorized'],
+                    "Black listed token added. Please login again");
 
-                `$response = $next($request);`
+            } else {
+                if (!empty($user)) {
 
-            `} else {`
+                    $response = $next($request);
 
-                `$response = $apiResponse->respondUnauthorizedWithMessageAndPayload(['auth_token' => 'unauthorized'], "Invalid token token added. Please login again");`
+                } else {
 
-            `}`
+                    $response = $apiResponse->respondUnauthorizedWithMessageAndPayload(['auth_token' => 'unauthorized'],
+                        "Invalid token token added. Please login again");
 
-        `} catch (\Tymon\JWTAuth\Exceptions\TokenBlacklistedException $e) {`
+                }
+            }
 
-            `$response = $apiResponse->respondUnauthorizedWithMessageAndPayload(['auth_token' => 'unauthorized'], "Black listed token added. Please login again");`
+        } catch (\Tymon\JWTAuth\Exceptions\TokenBlacklistedException $e) {
 
-        `} catch (\Tymon\JWTAuth\Exceptions\TokenExpiredException $e) {`
+            $response = $apiResponse->respondUnauthorizedWithMessageAndPayload(['auth_token' => 'unauthorized'],
+                "Black listed token added. Please login again");
 
-            `$response = $apiResponse->respondUnauthorizedWithMessageAndPayload(['auth_token' => 'unauthorized'], "Unauthorized token added. Please login again");`
+        } catch (\Tymon\JWTAuth\Exceptions\TokenExpiredException $e) {
 
-        `} catch (\Tymon\JWTAuth\Exceptions\TokenInvalidException $e) {`
+            $response = $apiResponse->respondUnauthorizedWithMessageAndPayload(['auth_token' => 'unauthorized'],
+                "Unauthorized token added. Please login again");
 
-            `$response = $apiResponse->respondUnauthorizedWithMessageAndPayload(['auth_token' => 'unauthorized'], "Invalid token token added. Please login again");`
+        } catch (\Tymon\JWTAuth\Exceptions\TokenInvalidException $e) {
 
-        `} catch (\Tymon\JWTAuth\Exceptions\JWTException $e) {`
+            $response = $apiResponse->respondUnauthorizedWithMessageAndPayload(['auth_token' => 'unauthorized'],
+                "Invalid token token added. Please login again");
 
-            `$response = $apiResponse->respondUnauthorizedWithMessageAndPayload(['auth_token' => 'unauthorized'], "Unauthorized token added. Please login again");`
+        } catch (\Tymon\JWTAuth\Exceptions\JWTException $e) {
 
-        `}`
+            $response = $apiResponse->respondUnauthorizedWithMessageAndPayload(['auth_token' => 'unauthorized'],
+                "Unauthorized token added. Please login again");
 
-        `return $response;`
+        }
 
-    `}`
+        return $response;
 
-`}`
+    }
 
+
+}
