@@ -35,6 +35,7 @@ catch
 }
 
     }
+```
 
 **In Resource file**
 
@@ -67,7 +68,7 @@ class AreaDetails extends Resource
     }
 
 }
-
+```
 
 # Response transformers With league fractal
 
@@ -133,6 +134,7 @@ class CustomerAddressesTransformer extends TransformerAbstract
     }
 
 }
+```
 
 For more
 https://github.com/spatie/laravel-fractal#send-a-response-with-transformed-data
