@@ -8,3 +8,5 @@ What we are going to learn
 5. [Http status code.](https://github.com/dharmvijay/laravel-api-response/wiki/Http-status-code.)
 6. [Swagger documentation.](https://github.com/dharmvijay/laravel-api-response/wiki/Swagger-documentation)
 7. [Response transformers like resources and league fractal](https://github.com/dharmvijay/laravel-api-response/wiki/Response-transformers-like-resources-and-league-fractal)
+
+[Next >](https://github.com/dharmvijay/laravel-api-response/wiki/How-to-create-routes-and-what-request-methods-should-be-used%3F)
