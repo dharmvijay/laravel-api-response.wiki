@@ -4,33 +4,27 @@
 **Example:**
 Add in any initial controller after class line only once in a project
 
-`class LoginController extends Controller`
+```php
+<?php
 
-`{`
+class LoginController extends Controller
 
-    `protected $APIResponse;`
+{
 
-    `/**`
+    protected $APIResponse;
 
-     `* @OA\Info(title="Bawsala", version="0.1")`
+/**
+ * @OA\Info(title="Bawsala", version="0.1")
+ */
 
-     `*/`
-
-    `/**`
-
-     `* @OA\SecurityScheme(`
-
-     `*     securityScheme="bearerAuth",`
-
-     `*         type="http",`
-
-     `*         scheme="bearer",`
-
-     `*         bearerFormat="JWT"`
-
-     `*     ),`
-
-     `*/`
+/**
+ * @OA\SecurityScheme(
+ *     securityScheme="bearerAuth",
+ *         type="http",
+ *         scheme="bearer",
+ *         bearerFormat="JWT"
+ *     ),
+ */
 
 
     /**
