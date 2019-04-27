@@ -34,31 +34,34 @@
 **In Resource file**
 
 
-<?php
-namespace App\Http\Resources;
+`<?php`
+`namespace App\Http\Resources;`
 
-use Illuminate\Http\Resources\Json\Resource;
+`use Illuminate\Http\Resources\Json\Resource;`
 
-class AreaDetails extends Resource
-{
+`class AreaDetails extends Resource`
+`{`
 
-    /**
-     * Transform the resource collection into an array.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return array
-     */
-    public function toArray($request)
-    {
-        return [
-            $this->mergeWhen($this->CityAreaCode, [
-                'id' => $this->CityAreaCode->first()['city_area_code_id'] ?? "",
-                'name' => $this->CityAreaCode->first()['name'] ?? "",
-                'code' => $this->CityAreaCode->first()['code'] ?? "",
-            ]),
-        ];
-    }
-}
+    `public function toArray($request)`
+    `{`
+
+        `return [`
+
+            `$this->mergeWhen($this->CityAreaCode, [`
+
+                `'id' => $this->CityAreaCode->first()['city_area_code_id'] ?? "",`
+
+                `'name' => $this->CityAreaCode->first()['name'] ?? "",`
+
+                `'code' => $this->CityAreaCode->first()['code'] ?? "",`
+
+            `]),`
+
+        `];`
+
+    `}`
+
+`}`
 
 
 # Response transformers With league fractal
