@@ -124,3 +124,7 @@ class LoginController extends Controller
     public function login(CustomerLoginRequest $request)
 
     {
+
+```
+
+[Next >](https://github.com/dharmvijay/laravel-api-response/wiki/Response-transformers-like-resources-and-league-fractal)
