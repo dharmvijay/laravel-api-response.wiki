@@ -1,6 +1,7 @@
 **What I have used here.** 
 * https://github.com/DarkaOnLine/L5-Swagger
 
+**Example:**
 Add in any initial controller after class line only once in a project
 
 `class LoginController extends Controller`
