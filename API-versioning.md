@@ -13,50 +13,45 @@ API versioning
 1. Create folders like `API\v1` everywhere(controller, model, repo, request, resource ...) in your app.
 2. Add prefixes and relevant namespace in API map app\Providers\RouteServiceProvider.php
 
-    `public function map()`
+```php
+public function map()
+    {
+        $this->mapApiV1Routes();
 
-    `{`
-        `$this->mapApiV1Routes();`
+        $this->mapApiV2Routes();
 
-        `$this->mapApiV2Routes();`
+        $this->mapApiV4Routes();
 
-        `$this->mapApiV4Routes();`
+        $this->mapCronRoutes();
 
-        `$this->mapCronRoutes();`
-
-        `$this->mapWebRoutes();`
-
-        
-    `}`
+        $this->mapWebRoutes();
 
 
-    `protected function mapApiV4Routes()`
+    }
 
-    `{`
+    protected function mapApiV4Routes()
+    {
 
-        `Route::prefix('api/v4')`
+        Route::prefix('api/v4')
+            ->middleware('api')
+            ->as(!empty(config('global_config.active_version_v4_prefix')) ? 'api.' . config('global_config.active_version_v4_prefix') . "." : 'api.')
+            ->namespace(!empty(config('global_config.active_version_v4_prefix')) ? $this->namespace . "\\API" . "\\" . config('global_config.active_version_v4_prefix') : $this->namespace . "\\API")
+            ->group(base_path('routes/api_v4.php'));
 
-            `->middleware('api')`
+    }
 
-            `->as(!empty(config('global_config.active_version_v4_prefix')) ? 'api.' . config('global_config.active_version_v4_prefix') . "." : 'api.')`
-
-            `->namespace(!empty(config('global_config.active_version_v4_prefix')) ? $this->namespace . "\\API" . "\\" . config('global_config.active_version_v4_prefix') : $this->namespace . "\\API")`
-
-            `->group(base_path('routes/api_v4.php'));`
-
-    `}`
-
-
+```
  **OR**
  Add groups with prefixes and relevant namespace.
 
-`Route::prefix('v1/customer/')->group(function () {`
+```php
+Route::prefix('v1/customer/')->group(function () {
 
-    `Route::group(['namespace' => 'API\v1\customer'], function () {`
+    Route::group(['namespace' => 'API\v1\customer'], function () {
 
-            `Route::post('address', 'UploadBuildingImageController');`
+            Route::post('address', 'UploadBuildingImageController');
 
-    `});`
+    });
 
-`});`
+});
 
