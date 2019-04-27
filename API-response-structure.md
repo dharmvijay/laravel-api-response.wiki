@@ -5,56 +5,50 @@
 
 **EXAMPLE:**
 
-```{```
+```php
+{
+"success": true,
+"message": "Associated entities retrieved successfully",
+"payload": {
+     "address": {
 
-  ```"success": true,```
+        "country": {
+           "id": 152,
+           "name": "Saudi Arabia"
+      },
 
-  ```"message": "Associated entities retrieved successfully",```
+      "city": {
 
-  ```"payload": {```
+        "id": 2,
 
-    ```"address": {```
+        "name": "Jeddah",
 
-      ```"country": {```
+        "name_in_current_locale": "Jeddah",
 
-        ```"id": 152,```
+        "code_in_current_locale": "JD"
 
-        ```"name": "Saudi Arabia"```
+      },
 
-      ```},```
+      "area": {
 
-      ```"city": {```
+        "id": 6,
 
-        ```"id": 2,```
+        "name": "Al Zahraa",
 
-        ```"name": "Jeddah",```
+        "name_in_current_locale": "Al Zahraa",
 
-        ```"name_in_current_locale": "Jeddah",```
+        "code_in_current_locale": "ZH",
 
-        ```"code_in_current_locale": "JD"```
+        "name_with_city": "-",
 
-      ```},```
+        "city_name_with_area": "-",
 
-      ```"area": {```
+        "city": null
 
-        ```"id": 6,```
+      }
 
-        ```"name": "Al Zahraa",```
+    }
 
-        ```"name_in_current_locale": "Al Zahraa",```
+  }
 
-        ```"code_in_current_locale": "ZH",```
-
-        ```"name_with_city": "-",```
-
-        ```"city_name_with_area": "-",```
-
-        ```"city": null```
-
-      ```}```
-
-    ```}```
-
-  ```}```
-
-```}```
+}```
