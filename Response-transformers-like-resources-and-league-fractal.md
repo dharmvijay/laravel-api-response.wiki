@@ -138,3 +138,6 @@ class CustomerAddressesTransformer extends TransformerAbstract
 
 For more
 https://github.com/spatie/laravel-fractal#send-a-response-with-transformed-data
+
+
+[Next >](https://github.com/dharmvijay/laravel-api-response/wiki/Thank-you)
