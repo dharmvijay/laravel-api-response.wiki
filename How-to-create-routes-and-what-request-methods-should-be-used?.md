@@ -24,3 +24,5 @@ The routes/api.php file:
 `Route::patch('articles/{id}/name/{name}', 'ArticleController@updateArticleName');`
 5. **Delete:** To delete records in db.
 `Route::delete('articles/{id}', 'ArticleController@delete');`
+
+[Next >](https://github.com/dharmvijay/laravel-api-response/wiki/API-versioning)
