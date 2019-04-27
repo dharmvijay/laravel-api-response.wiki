@@ -11,7 +11,7 @@ API versioning
 # How to Do it?
 
 1. Create folders like `API\v1` everywhere(controller, model, repo, request, resource ...) in your app.
-2. Add prefixes and relevant namespace in API map app\Providers\RouteServiceProvider.php
+2. Add prefixes and relevant namespace in API map app\Providers\RouteServiceProvider.php and create new file in routes directory 'api_v1.php'
 
 ```php
 public function map()
