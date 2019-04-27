@@ -12,7 +12,7 @@ use Closure;
 use JWTAuth;
 use Illuminate\Support\Facades\Auth;
 
-class CustromerAuthenticateApi
+class CustomerAuthenticateApi
 {
 
     /**
