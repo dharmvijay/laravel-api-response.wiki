@@ -116,13 +116,6 @@ The respond() method on the Fractal class can make this process a bit more strea
 
     `}`
 
-    `/**`
-     `* Add multiple images of the customer address in response.`
-     `*`
-     `* @param CustomerAddress $customerAddress`
-     `*`
-     `* @return \League\Fractal\Resource\Collection`
-     `*/`
     `public function includeImages(CustomerAddress $customerAddress)`
     `{`
 
