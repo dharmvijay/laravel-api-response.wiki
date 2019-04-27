@@ -1,4 +1,7 @@
-API response structure
+# In an ideal situation, I use below response structure 
+* **success:** true/false
+* **message:** 'Blah blah blah ...'
+* **payload:** '{data} / [{data}]'
 
 **EXAMPLE:**
 
