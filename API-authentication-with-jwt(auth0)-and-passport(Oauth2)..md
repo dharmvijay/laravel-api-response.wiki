@@ -1,4 +1,6 @@
 
+* https://laravel.com/docs/5.8/passport
+* https://github.com/tymondesigns/jwt-auth
 Create a middleware like this To check the user is valid or not
 
 `<?php`
