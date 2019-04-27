@@ -32,6 +32,8 @@
 
 
 **In Resource file**
+
+
 <?php
 namespace App\Http\Resources;
 
