@@ -88,3 +88,6 @@ class CustromerAuthenticateApi
 
 
 }
+```
+
+[Next >](https://github.com/dharmvijay/laravel-api-response/wiki/API-response-structure)
