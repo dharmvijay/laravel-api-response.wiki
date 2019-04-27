@@ -51,4 +51,8 @@
 
   }
 
-}```
+}
+
+```
+
+[Next >](https://github.com/dharmvijay/laravel-api-response/wiki/Http-status-code.)
