@@ -3,7 +3,7 @@ Here this document provides brief information about how to create well structure
 What we are going to learn
 1. How to create routes and methods
 2. API versioning 
-3. API authentication with jwt(Oauth0) and passport(Oauth2).
+3. API authentication with jwt(auth0) and passport(Oauth2).
 3. API response structure 
 4. Http status code
 5. Swagger documentation
