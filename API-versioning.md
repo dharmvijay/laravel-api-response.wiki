@@ -54,5 +54,6 @@ Route::prefix('v1/customer/')->group(function () {
     });
 
 });
+```
 
 [Next >](https://github.com/dharmvijay/laravel-api-response/wiki/API-authentication-with-jwt(auth0)-and-passport(Oauth2).)
