@@ -1,4 +1,4 @@
-# How to create routes?
+# How to create restfull routes?
 | **URL** | **HTTP Verb** |  **Action**|
 |------------|-------------|------------|
 | /photos/         | GET       | index  
@@ -8,6 +8,7 @@
 | /photos/:id/edit | GET       | edit       
 | /photos/:id      | PATCH/PUT | update    
 | /photos/:id      | DELETE    | destroy  
+| /article/:id/photos/:id/edit | GET       | edit       
 
 # What request methods should be used and how..
 
