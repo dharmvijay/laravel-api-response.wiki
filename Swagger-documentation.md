@@ -1,8 +1,6 @@
 **What I have used here.** 
 * https://github.com/DarkaOnLine/L5-Swagger
 
-* http://team.bawsala.net/api/documentation
-
 **Example:**
 Add in any initial controller after class line only once in a project
 
