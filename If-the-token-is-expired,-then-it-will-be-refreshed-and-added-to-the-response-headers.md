@@ -24,6 +24,14 @@ public function handle($request, Closure $next)
                 $refreshed = JWTAuth::refresh(JWTAuth::getToken());
                 $user = JWTAuth::setToken($refreshed)->toUser();
                 header('Authorization: Bearer ' . $refreshed);
+
+*** or
+***
+
+
+
+                $refreshed = JWTAuth::refresh(JWTAuth::getToken());
+                $response->header('Authorization', 'Bearer ' . $refreshed);
             }
             catch (JWTException $e)
             {
